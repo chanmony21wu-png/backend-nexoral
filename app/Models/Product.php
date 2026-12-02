@@ -29,11 +29,17 @@ class Product extends Model
         ];
     }
 
-    // pictures like /images/1.png live in the React shop, so the admin page must load them from there
+    // pictures like /images/1.png live in the React shop, so the admin page loads them from the shop's address
     public function previewUrl(): string
     {
         $img = $this->img ?? '';
 
-        return str_starts_with($img, '/images/') ? 'http://localhost:5173' . $img : $img;
+        if (! str_starts_with($img, '/images/')) {
+            return $img;
+        }
+
+        $shop = app()->environment('local') ? 'http://localhost:5173' : rtrim((string) getenv('SHOP_URL'), '/');
+
+        return $shop . $img;
     }
 }

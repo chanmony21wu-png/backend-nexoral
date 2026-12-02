@@ -22,7 +22,7 @@
         </nav>
         <div class="side-foot">
             {{-- the address of your React shop while you work on it --}}
-            <a class="btn ghost small" href="http://localhost:5173" target="_blank">View shop</a>
+            <a class="btn ghost small" href="{{ app()->environment('local') ? 'http://localhost:5173' : (getenv('SHOP_URL') ?: url('/')) }}" target="_blank">View shop</a>
             <form method="post" action="{{ route('logout') }}">
                 @csrf
                 <button class="chip" type="submit">Log out</button>

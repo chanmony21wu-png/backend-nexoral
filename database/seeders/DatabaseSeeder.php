@@ -1,6 +1,5 @@
 <?php
 
-
 namespace Database\Seeders;
 
 use App\Models\User;
@@ -11,12 +10,14 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@nexora.test'],
-            [
-                'name' => 'Admin',
-                'password' => Hash::make('11112222admin'),
-            ]
-        );
+        // A test admin ONLY on your own computer. Online, use the admin:make command instead.
+        if (app()->environment('local')) {
+            User::firstOrCreate(
+                ['email' => 'admin@nexora.test'],
+                ['name' => 'Admin', 'password' => Hash::make('admin12345')]
+            );
+        }
+
+        $this->call(ProductSeeder::class);
     }
 }
