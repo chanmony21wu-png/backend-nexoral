@@ -3,47 +3,27 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Admin') · Nexora</title>
+    <title>Admin login · Nexora</title>
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
 <body>
-@php $newOrders = \App\Models\Order::where('status', 'new')->count(); @endphp
-<div class="adm">
-    <aside class="side">
-        <span class="logo">Nexora</span>
-        <small class="tag">Admin</small>
-        <nav>
-            <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'on' : '' }}">Dashboard</a>
-            <a href="{{ route('admin.products.index') }}" class="{{ request()->routeIs('admin.products.*') ? 'on' : '' }}">Products</a>
-            <a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.orders.*') ? 'on' : '' }}">
-                Orders
-                @if ($newOrders > 0)<b class="count">{{ $newOrders }}</b>@endif
-            </a>
-        </nav>
-        <div class="side-foot">
-            {{-- the address of your React shop while you work on it --}}
-            <a class="btn ghost small" href="{{ app()->environment('local') ? 'http://localhost:5173' : (getenv('SHOP_URL') ?: url('/')) }}" target="_blank">View shop</a>
-            <form method="post" action="{{ route('logout') }}">
-                @csrf
-                <button class="chip" type="submit">Log out</button>
-            </form>
-        </div>
-    </aside>
+<div class="login-wrap">
+    <form class="card login" method="post" action="{{ url('/admin/login') }}">
+        @csrf
+        <span class="logo">Nexoral</span>
+        <h2>Admin login</h2>
+        <p>Log in to manage your shop.</p>
 
-    <main class="main">
-        @if (session('ok'))
-            <div class="flash ok">{{ session('ok') }}</div>
-        @endif
-        @if ($errors->any())
-            <div class="flash err">
-                @foreach ($errors->all() as $error)
-                    <div>{{ $error }}</div>
-                @endforeach
-            </div>
-        @endif
+        <input type="email" name="email" placeholder="Email" value="{{ old('email') }}" required>
+        <input type="password" name="password" placeholder="Password" required autofocus>
 
-        @yield('content')
-    </main>
+        @error('email')
+            <small class="error">{{ $message }}</small>
+        @enderror
+
+        <label class="remember"><input type="checkbox" name="remember" value="1"> Keep me logged in</label>
+        <button class="btn" type="submit">Log in</button>
+    </form>
 </div>
 </body>
 </html>
