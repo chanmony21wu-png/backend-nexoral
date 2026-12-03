@@ -3,18 +3,18 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Admin login · Nexora</title>
+    <title>Admin login · Nexoral</title>
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
 <body>
 <div class="login-wrap">
     <form class="card login" method="post" action="{{ url('/admin/login') }}">
         @csrf
-        <span class="logo">Nexora</span>
+        <span class="logo">Nexoral</span>
         <h2>Admin login</h2>
         <p>Log in to manage your shop.</p>
 
-        <input type="email" name="email" placeholder="Email" value="{{ old('email', 'admin@nexora.test') }}" required>
+        <input type="email" name="email" placeholder="Email" value="{{ old('email') }}" required>
         <input type="password" name="password" placeholder="Password" required autofocus>
 
         @error('email')
